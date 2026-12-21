@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My contributions to Microsoft MCP for Beginners</title>
+<meta name="description" content="Naincy Meravi's portfolio of five contributions to Microsoft MCP for Beginners, with an interactive local multi-agent debate demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== Colours: change these values to restyle the whole page ===== */
+:root{
+  --bg:#f6f1e7; --surface:#fbf8f1; --ink:#1b1a17; --muted:#58544a; --rule:#d9d1bf;
+  --accent:#2430d0; --code:#ebe4d3;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16140f; --surface:#1d1a14; --ink:#efe9db; --muted:#b0a999; --rule:#3a362c;
+    --accent:#9aa3ff; --code:#26221a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16140f; --surface:#1d1a14; --ink:#efe9db; --muted:#b0a999; --rule:#3a362c;
+  --accent:#9aa3ff; --code:#26221a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1875rem/1.7 var(--serif);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(3rem,10vw,6.4rem);line-height:.98}
+h2{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-bottom:1rem}
+h3{font-size:clamp(1.45rem,3.4vw,1.85rem);line-height:1.2;margin-bottom:1.2rem}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px;transition:text-decoration-thickness .15s}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+.narrow{max-width:40rem}
+code{font-family:var(--mono);font-size:.78em;background:var(--code);padding:.1em .35em}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--bg);padding:.6rem 1rem}
+.skip:focus{left:1rem;top:calc(env(safe-area-inset-top,0px) + .5rem)}
+
+/* Masthead */
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid var(--rule);font-size:1rem}
+.mast strong{font-weight:600}
+.mast nav{display:flex;gap:.3rem 1.6rem;flex-wrap:wrap}
+.mast nav a{color:var(--muted);text-decoration:none}
+.mast nav a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{padding:clamp(4rem,12vw,8rem) 0 clamp(3rem,8vw,5rem)}
+.hero>*{animation:rise .8s ease both}
+.hero h1{animation-delay:.05s}.hero .dek{animation-delay:.2s}.hero .intro{animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.note{font-family:var(--mono);font-size:.85rem;color:var(--accent);margin:0 0 1.4rem}
+.dek{font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.4;font-style:italic;color:var(--muted);max-width:36rem;margin:1.6rem 0 1.6rem}
+.intro{max-width:38rem}
+
+section{padding:4rem 0;border-top:1px solid var(--rule)}
+.lead{color:var(--muted);max-width:38rem;margin-bottom:2.5rem}
+dfn{font-style:italic}
+
+/* Contribution cards */
+.card{display:grid;grid-template-columns:6.5rem 1fr;gap:0 1.5rem;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:2rem 1.8rem 2.2rem;margin-bottom:2rem;transition:border-top-color .25s}
+.card:hover{border-top-color:var(--accent)}
+.num{font-size:5rem;line-height:.85;font-weight:600;color:var(--accent);letter-spacing:-.04em}
+.tid{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin:0 0 .6rem}
+.card h4{font-size:1rem;font-weight:600;margin:1.3rem 0 .2rem;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.links{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:1rem;display:grid;gap:.3rem}
+.snip{font-family:var(--mono);font-size:.8rem;line-height:1.6;background:var(--code);border-left:3px solid var(--accent);padding:.7rem 1rem;margin:1rem 0 0;overflow-x:auto;white-space:pre}
+.snip .old{color:var(--muted);text-decoration:line-through}
+.snip .new{color:var(--accent);font-weight:500}
+
+/* Learned */
+.learn{display:grid;grid-template-columns:12rem 1fr;gap:.4rem 2rem;padding:1.5rem 0;border-top:1px solid var(--rule)}
+.learn:first-of-type{border-top:0;padding-top:.5rem}
+.learn h3{font-size:1.35rem;margin:0}
+.learn p{margin:0}
+
+/* Contact */
+.contact{max-width:40rem}
+.contact ul{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.5rem}
+footer{border-top:1px solid var(--rule);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:1rem}
+
+@media (max-width:42rem){
+  .card{grid-template-columns:1fr;padding:1.5rem 1.2rem 1.8rem}
+  .num{font-size:3.4rem;margin-bottom:.8rem}
+  .learn{grid-template-columns:1fr}
+  section{padding:3rem 0}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .hero>*{animation:none}
+  .card,a{transition:none}
+}
+
+.playground{background:var(--surface);border:1px solid var(--rule);padding:clamp(1.2rem,4vw,2rem)}
+.playground textarea{width:100%;min-height:6rem;padding:.8rem;font:1rem/1.5 var(--serif);color:var(--ink);background:var(--bg);border:1px solid var(--rule)}
+.play-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.play-actions button{border:0;background:var(--accent);color:#fff;padding:.75rem 1rem;font:500 .95rem var(--mono);cursor:pointer}
+.play-actions button.secondary{background:var(--code);color:var(--ink)}
+.play-actions button:focus-visible,.playground textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.play-output{min-height:8rem;padding:1rem;background:var(--code);border-left:3px solid var(--accent);white-space:pre-wrap;font:.92rem/1.6 var(--mono)}
+@media print{@page{size:A4;margin:13mm}body{font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0}.hero{padding:1.4rem 0 1.6rem!important}section{padding:1.3rem 0}.card{padding:1.1rem;margin-bottom:1rem;break-inside:avoid}.num{font-size:3rem}.play-actions{display:none}.play-output{min-height:0}a{color:inherit}footer{padding:1rem 0}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="mast">
+    <strong>Naincy Meravi</strong>
+    <nav aria-label="Main">
+      <a href="#work">Contributions</a>
+      <a href="#learned">What I learned</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main" class="wrap">
+
+  <!-- Introduction -->
+  <section class="hero" style="border-top:0;padding-bottom:4rem">
+    <p class="note">// five small changes, one open-source project</p>
+    <h1>Naincy Meravi</h1>
+    <p class="dek">Five contributions to Microsoft MCP for Beginners, written up with care.</p>
+    <p class="intro">I am a student learning how AI applications connect to tools and data. In this project, I practised reading code, checking evidence, improving documentation, and sharing focused changes for review.</p>
+    <p class="intro">Microsoft MCP for Beginners is a free, open-source course. <dfn>MCP</dfn>, the Model Context Protocol, is a standard way for AI apps to use tools and data. The five pieces of work below are my share of improving it.</p>
+  </section>
+
+  <!-- Five documented contributions -->
+  <!-- Your issue numbers are #3, #8, #13, #18 and #23, in that order -->
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">My contributions</h2>
+    <p class="lead">Each one started as an <dfn>issue</dfn>, a task written on GitHub. I then sent my work in as a <dfn>pull request</dfn>, a proposed change that other people review.</p>
+
+    <article class="card" aria-labelledby="f1">
+      <div class="num" aria-hidden="true">1</div>
+      <div>
+        <p class="tid">F1-0174</p>
+        <h3 id="f1">Explain the Java MCP server example</h3>
+        <h4>The goal</h4>
+        <p>Explain in plain words what the main file of the Java sample server, <code>McpServerApplication.java</code>, is for. A <dfn>server</dfn> here is a program that offers tools to AI apps.</p>
+        <h4>What I changed</h4>
+        <p>I explained the purpose of <code>McpServerApplication.java</code> in plain language for beginners.</p>
+        <h4>Why it helps</h4>
+        <p>A beginner can understand the starting point of the Java sample before reading the rest of the code.</p>
+        <div class="links">
+          <span>Issue: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/issues/3">#3 on GitHub</a></span>
+          <span>Pull request: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/pull/42">#42 on GitHub</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="f2">
+      <div class="num" aria-hidden="true">2</div>
+      <div>
+        <p class="tid">F2-0174</p>
+        <h3 id="f2">Verify the container registration test</h3>
+        <h4>The goal</h4>
+        <p>Prove that one claim in a <dfn>test</dfn> is true. A test is code that checks that other code behaves as expected.</p>
+        <h4>What I changed</h4>
+        <p>I changed no code. I compared the claim about an opaque ID and provider hint in <code>registration.test.ts</code> with <code>classifyRegistration</code> in <code>src/registration.ts</code>; they matched. I could not run the test because npm was not installed on my computer.</p>
+        <h4>Why it helps</h4>
+        <p>It shows whether the test and the code agree, and records exactly how I checked.</p>
+        <div class="links">
+          <span>Issue: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/issues/8">#8 on GitHub</a></span>
+          <span>Pull request: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/pull/43">#43 on GitHub</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="f3">
+      <div class="num" aria-hidden="true">3</div>
+      <div>
+        <p class="tid">F3-0174</p>
+        <h3 id="f3">Document empty Docs search results</h3>
+        <h4>The goal</h4>
+        <p>Find and describe one case the Python file <code>scenario2.py</code> does not handle clearly. This kind of unusual case is called an <dfn>edge case</dfn>. Mine was a search that finds nothing.</p>
+        <h4>What I changed</h4>
+        <p>I wrote it up, with no code changes. An empty results list gives an empty string, not a message. The “No content returned from the search.” text only appears when the result has no <code>content</code> at all. I confirmed this by following the code path; I did not test against the live MCP server.</p>
+        <h4>Why it helps</h4>
+        <p>Readers know what to expect when a search finds nothing.</p>
+        <div class="links">
+          <span>Issue: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/issues/13">#13 on GitHub</a></span>
+          <span>Pull request: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/pull/44">#44 on GitHub</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="f4">
+      <div class="num" aria-hidden="true">4</div>
+      <div>
+        <p class="tid">F4-0174</p>
+        <h3 id="f4">Fix the duplicated word in sampling</h3>
+        <h4>The goal</h4>
+        <p>Find one real mistake in the sampling <dfn>README</dfn>, the main guide file in that folder, and fix it by changing as few lines as possible.</p>
+        <h4>What I changed</h4>
+        <p>The Sampling response paragraph said “the the MCP Server”. I removed the extra word and changed one line.</p>
+        <pre class="snip"><span class="old">- back to the the MCP Server</span>
+<span class="new">+ back to the MCP Server</span></pre>
+        <h4>Why it helps</h4>
+        <p>The sentence reads cleanly, and the guide is easier to trust.</p>
+        <div class="links">
+          <span>Issue: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/issues/18">#18 on GitHub</a></span>
+          <span>Pull request: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/pull/45">#45 on GitHub</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="f5">
+      <div class="num" aria-hidden="true">5</div>
+      <div>
+        <p class="tid">F5-0174</p>
+        <h3 id="f5">Clarify search API placeholders</h3>
+        <h4>The goal</h4>
+        <p>Make one small change that helps a beginner. The examples use sample text like <code>YOUR_API_KEY</code>, which is not a real key.</p>
+        <h4>What I changed</h4>
+        <p>I added one note before Step 2 in the adversarial agents guide. It says the search URL and <code>YOUR_API_KEY</code> are placeholders to replace with your own search provider’s address and key.</p>
+        <h4>Why it helps</h4>
+        <p>Beginners can see that the sample endpoint and key must be replaced before the search example can work.</p>
+        <div class="links">
+          <span>Issue: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/issues/23">#23 on GitHub</a></span>
+          <span>Pull request: <a href="https://github.com/nst-org/microsoft-mcp-for-beginners/pull/46">#46 on GitHub</a></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+
+  <section id="playground" aria-labelledby="playground-h">
+    <h2 id="playground-h">LLM Playground</h2>
+    <p class="lead">Explore a sample multi-agent debate. This is a local simulation; it does not contact an LLM or MCP server.</p>
+    <div class="playground">
+      <label for="debate-topic"><strong>Choose or write a debate topic</strong></label>
+      <textarea id="debate-topic" maxlength="240">Should a team use an AI assistant to help review code?</textarea>
+      <div class="play-actions"><button type="button" id="run-debate">Run sample debate</button><button type="button" class="secondary" id="reset-debate">Reset</button></div>
+      <div id="debate-output" class="play-output" role="status" aria-live="polite">Choose a topic and select “Run sample debate” to see a sample response.</div>
+    </div>
+  </section>
+
+  <!-- Lessons learned -->
+  <section id="learned" aria-labelledby="learned-h">
+    <h2 id="learned-h">What I learned</h2>
+    <p class="lead">Most of it was about being careful, and about showing my work.</p>
+
+    <div class="learn"><h3>MCP</h3><p>A client asks a server to run a tool and gets a result back. Reading the Python search example showed me what comes back when a search finds nothing.</p></div>
+    <div class="learn"><h3>Checking code and documentation</h3><p>A claim is only proven when I run it or check it against the source. If a command can’t run, I write that down instead of guessing.</p></div>
+    <div class="learn"><h3>Git branches</h3><p>A <dfn>branch</dfn> is a separate line of work. Each task got its own, and I learned to check which branch I’m on before I edit anything.</p></div>
+    <div class="learn"><h3>Commits</h3><p>A <dfn>commit</dfn> is a saved snapshot of changes. Saving a file is not the same as committing it, and <code>git status</code> shows what Git actually sees.</p></div>
+    <div class="learn"><h3>Pull requests</h3><p>Pushing to the same branch updates an open pull request. It should link its issue and cover one task only.</p></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <h2 id="contact-h">Say hello</h2>
+      <p>Write to me about this work or about learning MCP.</p>
+      <ul>
+        <li>GitHub: <a href="https://github.com/aashimeravi8-cloud">github.com/aashimeravi8-cloud</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Naincy Meravi. A student portfolio of coursework on an open-source project.</div>
+</footer>
+
+<script>(()=>{const topic=document.getElementById('debate-topic'),output=document.getElementById('debate-output');const initial='Choose a topic and select “Run sample debate” to see a sample response.';document.getElementById('run-debate').addEventListener('click',()=>{const claim=topic.value.trim();if(!claim){output.textContent='Please enter a topic first.';topic.focus();return;}output.textContent=`TOPIC: ${claim}\n\nAGENT A — FOR\nAn AI assistant can suggest issues quickly, while a developer makes the final decision.\n\nMCP TOOL RESULT — SAMPLE\nA code review tool returned two example findings for the team to inspect.\n\nAGENT B — AGAINST\nThe assistant may miss context or raise incorrect findings, so its suggestions need checking.\n\nJUDGE — SAMPLE SUMMARY\nUse AI suggestions as review support, not as automatic approval. A person should verify important findings.\n\nSimulation only: no real LLM or MCP server was called.`;});document.getElementById('reset-debate').addEventListener('click',()=>{topic.value='';output.textContent=initial;topic.focus();});})();</script>
+
+</body>
+</html>
